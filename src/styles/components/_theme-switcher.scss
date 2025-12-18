@@ -1,0 +1,95 @@
+.theme-switcher {
+	position: fixed;
+	bottom: 2rem;
+	right: 2rem;
+	z-index: 1000;
+
+	&__button {
+		display: flex;
+		align-items: center;
+		gap: $spacing-3;
+		padding: $spacing-3 $spacing-4;
+		background-color: var(--bg-secondary);
+		border: 2px solid var(--border);
+		border-radius: 8px;
+		color: var(--text-primary);
+		cursor: pointer;
+		transition: all $transition-base ease;
+		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+		letter-spacing: -1px;
+		font-size: 0.875rem;
+		font-weight: 500;
+
+		&:hover {
+			border-color: var(--border-hover);
+			background-color: var(--bg-primary);
+		}
+	}
+
+	&__indicator {
+		width: 1rem;
+		height: 1rem;
+		border-radius: 50%;
+		display: block;
+	}
+
+	&__label {
+		font-weight: 500;
+	}
+
+	&__arrow {
+		font-size: 0.75rem;
+		transition: transform $transition-base ease;
+
+		&.open {
+			transform: rotate(180deg);
+		}
+	}
+
+	&__dropdown {
+		position: absolute;
+		bottom: calc(100% + $spacing-2);
+		right: 0;
+		background-color: var(--bg-secondary);
+		border: 2px solid var(--border);
+		border-radius: 8px;
+		padding: $spacing-2;
+		min-width: 10rem;
+		box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+	}
+
+	&__option {
+		display: flex;
+		align-items: center;
+		gap: $spacing-3;
+		width: 100%;
+		padding: $spacing-2 $spacing-3;
+		background: none;
+		border: none;
+		color: var(--text-primary);
+		cursor: pointer;
+		transition: all $transition-fast ease;
+		border-radius: 4px;
+		text-align: left;
+		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+		letter-spacing: -1px;
+		font-size: 0.875rem;
+
+		&:hover {
+			background-color: var(--bg-primary);
+		}
+
+		&.active {
+			background-color: var(--bg-primary);
+			color: var(--accent);
+		}
+	}
+
+	&__option-indicator {
+		width: 0.875rem;
+		height: 0.875rem;
+		border-radius: 50%;
+		display: block;
+	}
+}
+

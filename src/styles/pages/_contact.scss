@@ -1,0 +1,238 @@
+.contact {
+	padding-top: 4rem;
+	background-color: var(--bg-primary);
+
+	&__header {
+		background-color: var(--bg-secondary);
+		border-bottom: 2px solid var(--accent);
+
+		&-container {
+			@include container;
+			padding-top: $spacing-16;
+			padding-bottom: $spacing-16;
+		}
+
+		&-title {
+			font-size: 2.25rem;
+			margin-bottom: $spacing-6;
+			color: var(--text-primary);
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			letter-spacing: -1px;
+
+			@include md {
+				font-size: 3.75rem;
+			}
+		}
+
+		&-text {
+			font-size: 1.25rem;
+				color: var(--text-primary);
+			max-width: 48rem;
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			letter-spacing: -1px;
+		}
+	}
+
+	&__content {
+		@include container;
+		padding-top: $spacing-20;
+		padding-bottom: $spacing-20;
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: $spacing-8;
+
+		@include lg {
+			grid-template-columns: 2fr 1fr;
+		}
+	}
+
+	&__form-wrapper {
+		@include card;
+		padding: $spacing-8;
+	}
+
+	&__form-title {
+		font-size: 1.5rem;
+		margin-bottom: $spacing-6;
+		border-bottom: 2px solid $color-accent-blue;
+		padding-bottom: $spacing-4;
+				color: var(--text-primary);
+		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+		letter-spacing: -1px;
+	}
+
+	&__form {
+		display: flex;
+		flex-direction: column;
+		gap: $spacing-6;
+	}
+
+	&__field {
+		label {
+			display: block;
+			font-size: 0.875rem;
+			font-weight: 700;
+			margin-bottom: $spacing-2;
+			color: var(--text-primary);
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			letter-spacing: -1px;
+		}
+
+		input,
+		textarea {
+			width: 100%;
+			padding: $spacing-3 $spacing-4;
+			border: 2px solid var(--border);
+			background-color: var(--bg-primary);
+			color: var(--text-primary);
+			font-size: 1rem;
+			transition: all $transition-fast ease;
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			letter-spacing: -1px;
+
+			&:focus {
+				outline: 2px solid var(--accent);
+				outline-offset: 2px;
+				border-color: var(--accent);
+			}
+
+			&::placeholder {
+				color: var(--text-secondary);
+			}
+		}
+
+		textarea {
+			resize: none;
+		}
+	}
+
+	&__submit {
+		@include button-primary;
+		width: 100%;
+
+		&:disabled {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+	}
+
+	&__sidebar {
+		background-color: var(--bg-secondary);
+		border: 2px solid var(--border);
+		border-radius: 8px;
+		padding: $spacing-8;
+		align-self: start;
+
+		@include lg {
+			position: sticky;
+			top: 5rem;
+		}
+	}
+
+	&__sidebar-title {
+		font-size: 1.5rem;
+		margin-bottom: $spacing-6;
+		border-bottom: 2px solid $color-accent-blue;
+		padding-bottom: $spacing-4;
+				color: var(--text-primary);
+		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+		letter-spacing: -1px;
+	}
+
+	&__info {
+		display: flex;
+		flex-direction: column;
+		gap: $spacing-6;
+	}
+
+	&__info-item {
+		h3 {
+			font-weight: 700;
+			margin-bottom: $spacing-2;
+			display: flex;
+			align-items: center;
+			gap: $spacing-3;
+		}
+
+		p {
+			font-size: 0.875rem;
+			color: $color-gray-700;
+			margin-left: 2.75rem;
+			line-height: 1.625;
+		}
+	}
+
+	&__info-icon {
+		width: 2rem;
+		height: 2rem;
+		background-color: $color-wireframe-dark;
+		@include border;
+	}
+
+	&__social {
+		margin-top: $spacing-8;
+		padding-top: $spacing-6;
+		@include border-top;
+
+		h3 {
+			font-weight: 700;
+			margin-bottom: $spacing-4;
+				color: var(--text-primary);
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			letter-spacing: -1px;
+		}
+	}
+
+	&__social-icons {
+		display: flex;
+		gap: $spacing-3;
+	}
+
+	&__social-icon {
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 50%;
+		background-color: $color-wireframe-dark;
+		@include border;
+		cursor: pointer;
+		transition: background-color $transition-base ease;
+
+		&:hover {
+			opacity: 0.8;
+		}
+	}
+
+	&__map {
+		@include border-top;
+
+		&-placeholder {
+			width: 100%;
+			height: 24rem;
+			@include placeholder-box;
+			@include border-bottom;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+		}
+
+		&-icon {
+			width: 4rem;
+			height: 4rem;
+			background-color: var(--accent);
+			border: 2px solid var(--accent);
+			margin-bottom: $spacing-4;
+		}
+
+		&-text {
+			font-size: 1.25rem;
+				color: var(--text-primary);
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			letter-spacing: -1px;
+		}
+	}
+}
+

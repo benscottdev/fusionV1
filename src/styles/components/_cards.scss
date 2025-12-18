@@ -1,0 +1,76 @@
+.feature-card {
+	@include card;
+	transition: all $transition-base ease;
+	border-radius: 8px;
+
+	&:hover {
+		box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+		transform: translateY(-4px);
+		border-color: var(--border-hover);
+	}
+
+	&__icon {
+		width: 4rem;
+		height: 4rem;
+		background-color: var(--accent);
+		border: 2px solid var(--accent);
+		border-radius: 8px;
+		margin-bottom: $spacing-4;
+	}
+
+	&__title {
+		font-size: 1.25rem;
+		margin-bottom: $spacing-3;
+		color: var(--text-primary);
+		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+		letter-spacing: -1px;
+	}
+
+	&__description {
+		font-size: 0.875rem;
+		color: var(--text-primary);
+		line-height: 1.625;
+		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+		letter-spacing: -1px;
+	}
+}
+
+.spec-card {
+	@include card;
+	transition: all $transition-base ease;
+	border-radius: 8px;
+
+	&:hover {
+		border-color: var(--border-hover);
+		transform: translateY(-2px);
+		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+	}
+
+	&__icon {
+		width: 3rem;
+		height: 3rem;
+		background-color: var(--accent);
+		border: 2px solid var(--accent);
+		border-radius: 8px;
+		margin-bottom: $spacing-4;
+	}
+
+	&__title {
+		font-size: 0.875rem;
+		font-weight: 700;
+		color: var(--text-primary);
+		text-transform: uppercase;
+		margin-bottom: $spacing-2;
+		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+		letter-spacing: -1px;
+	}
+
+	&__value {
+		font-size: 1.5rem;
+		font-weight: 700;
+		color: var(--accent);
+		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+		letter-spacing: -1px;
+	}
+}
+

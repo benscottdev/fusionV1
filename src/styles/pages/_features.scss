@@ -1,0 +1,261 @@
+.features-dark {
+	padding-top: 4rem;
+	background-color: var(--bg-primary);
+	min-height: 100vh;
+
+	&__header {
+		background-color: var(--bg-secondary);
+		border-bottom: 2px solid var(--accent);
+		padding: $spacing-20 0;
+
+		&-container {
+			@include container;
+		}
+
+		&-title {
+			font-size: 3rem;
+			margin-bottom: $spacing-6;
+			color: var(--text-primary);
+			font-weight: 700;
+
+			@include md {
+				font-size: 4.5rem;
+			}
+		}
+
+		&-text {
+			font-size: 1.125rem;
+			color: var(--text-primary);
+			max-width: 48rem;
+			line-height: 1.7;
+
+			@include md {
+				font-size: 1.25rem;
+			}
+		}
+	}
+
+	&__content {
+		@include container;
+		padding-top: $spacing-20;
+		padding-bottom: $spacing-20;
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: $spacing-8;
+
+		@include md {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		@include lg {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	&__card {
+		background-color: var(--bg-secondary);
+		border: 2px solid var(--border);
+		border-radius: 12px;
+		padding: $spacing-8;
+		transition: all 0.3s ease;
+		position: relative;
+		overflow: hidden;
+
+		&:hover {
+			transform: translateY(-4px);
+			border-color: var(--border-hover);
+			box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+
+			.features-dark__card-accent {
+				width: 100%;
+			}
+		}
+	}
+
+	&__card-accent {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		height: 3px;
+		width: 0;
+		background: var(--accent);
+		transition: width 0.3s ease;
+	}
+
+	&__card-title {
+		font-size: 1.25rem;
+		color: var(--text-primary);
+		margin-bottom: $spacing-3;
+		font-weight: 700;
+		line-height: 1.3;
+		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+		letter-spacing: -1px;
+
+		@include md {
+			font-size: 1.375rem;
+		}
+	}
+
+	&__card-description {
+		font-size: 0.9375rem;
+		color: var(--text-primary);
+		line-height: 1.7;
+		margin-bottom: $spacing-4;
+		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+		letter-spacing: -1px;
+	}
+
+	// Stats Section
+	&__stats {
+		background-color: var(--bg-secondary);
+		border-top: 2px solid var(--accent);
+		padding: $spacing-20 0;
+
+		&-container {
+			@include container;
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: $spacing-8;
+
+			@include sm {
+				grid-template-columns: repeat(2, 1fr);
+			}
+
+			@include lg {
+				grid-template-columns: repeat(4, 1fr);
+			}
+		}
+	}
+
+	&__stat {
+		text-align: center;
+		padding: $spacing-6;
+		background-color: var(--bg-primary);
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		transition: all 0.3s ease;
+
+		&:hover {
+			border-color: var(--border-hover);
+			background-color: var(--bg-secondary);
+			transform: translateY(-4px);
+		}
+	}
+
+	&__stat-number {
+		font-size: 2.5rem;
+		font-weight: 700;
+		color: var(--accent);
+		margin-bottom: $spacing-2;
+		line-height: 1;
+		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+		letter-spacing: -1px;
+
+		@include md {
+			font-size: 3rem;
+		}
+	}
+
+	&__stat-label {
+		font-size: 0.875rem;
+		color: var(--text-primary);
+		text-transform: uppercase;
+		font-weight: 500;
+		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+		letter-spacing: -1px;
+	}
+}
+
+// Keep old features class for backward compatibility
+.features {
+	padding-top: 4rem;
+
+	&__header {
+		background-color: $color-wireframe-light;
+		@include border-bottom;
+
+		&-container {
+			@include container;
+			padding-top: $spacing-16;
+			padding-bottom: $spacing-16;
+		}
+
+		&-title {
+			font-size: 2.25rem;
+			margin-bottom: $spacing-6;
+
+			@include md {
+				font-size: 3.75rem;
+			}
+		}
+
+		&-text {
+			font-size: 1.25rem;
+			color: $color-gray-700;
+			max-width: 48rem;
+		}
+	}
+
+	&__content {
+		@include container;
+		padding-top: $spacing-20;
+		padding-bottom: $spacing-20;
+	}
+
+	&__list {
+		display: flex;
+		flex-direction: column;
+		gap: $spacing-20;
+	}
+
+	&__item {
+		display: flex;
+		flex-direction: column;
+		gap: $spacing-8;
+		align-items: center;
+
+		@include md {
+			flex-direction: row;
+		}
+
+		&.reverse {
+			@include md {
+				flex-direction: row-reverse;
+			}
+		}
+	}
+
+	&__icon {
+		width: 100%;
+		aspect-ratio: 1;
+		@include placeholder-box;
+
+		@include md {
+			width: 33.333%;
+		}
+	}
+
+	&__details {
+		width: 100%;
+
+		@include md {
+			width: 66.666%;
+		}
+	}
+
+	&__item-title {
+		font-size: 1.875rem;
+		margin-bottom: $spacing-4;
+		@include border-bottom;
+		padding-bottom: $spacing-2;
+	}
+
+	&__item-text {
+		font-size: 1.125rem;
+		color: $color-gray-700;
+		line-height: 1.625;
+	}
+}

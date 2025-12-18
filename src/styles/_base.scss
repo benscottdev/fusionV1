@@ -1,0 +1,75 @@
+// Reset and base styles
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	background-color: var(--bg-primary);
+	color: var(--text-primary);
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	letter-spacing: -1px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+// Typography
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-weight: 700;
+	line-height: 1.2;
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	letter-spacing: -1px;
+	color: var(--text-primary);
+}
+
+p {
+	margin: 0;
+	color: var(--text-primary);
+}
+
+a {
+	text-decoration: none;
+	color: var(--text-primary);
+}
+
+button {
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	letter-spacing: -1px;
+	border: none;
+	background: none;
+	cursor: pointer;
+}
+
+input,
+textarea {
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	letter-spacing: -1px;
+}
+
+// Utility classes
+.container {
+	@include container;
+}
+
+.text-gray-700 {
+	color: var(--text-primary);
+}
+
+.text-gray-600 {
+	color: var(--text-primary);
+}
+
+.text-gray-300 {
+	color: var(--text-primary);
+}

@@ -1,0 +1,155 @@
+.home {
+	padding-top: 4rem;
+	background-color: var(--bg-primary);
+
+	&__hero {
+		background-color: var(--bg-secondary);
+		border-bottom: 2px solid var(--accent);
+
+		&-container {
+			@include container;
+			padding-top: $spacing-20;
+			padding-bottom: $spacing-20;
+
+			@include md {
+				padding-top: $spacing-32;
+				padding-bottom: $spacing-32;
+			}
+		}
+
+		&-content {
+			max-width: 48rem;
+		}
+
+		&-title {
+			font-size: 3rem;
+			line-height: 1.1;
+			margin-bottom: $spacing-6;
+			color: var(--text-primary);
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			letter-spacing: -1px;
+
+			@include md {
+				font-size: 4.5rem;
+			}
+		}
+
+		&-text {
+			font-size: 1.25rem;
+			color: $color-text-light;
+			margin-bottom: $spacing-8;
+			line-height: 1.625;
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			letter-spacing: -1px;
+
+			@include md {
+				font-size: 1.5rem;
+			}
+		}
+
+		&-cta {
+			background-color: var(--accent);
+			color: $color-white;
+			padding: $spacing-4 $spacing-8;
+			font-size: 1.125rem;
+			font-weight: 700;
+			border: 2px solid var(--accent);
+			border-radius: 8px;
+			transition: all $transition-base ease;
+			cursor: pointer;
+			display: inline-block;
+			text-decoration: none;
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			letter-spacing: -1px;
+
+			&:hover {
+				background-color: transparent;
+				color: var(--accent);
+			}
+		}
+	}
+
+	&__features {
+		@include container;
+		padding-top: $spacing-20;
+		padding-bottom: $spacing-20;
+
+		&-title {
+			font-size: 1.875rem;
+			text-align: center;
+			margin-bottom: $spacing-12;
+			color: var(--text-primary);
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			letter-spacing: -1px;
+
+			@include md {
+				font-size: 2.25rem;
+			}
+		}
+
+		&-grid {
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: $spacing-8;
+
+			@include md {
+				grid-template-columns: repeat(3, 1fr);
+			}
+		}
+	}
+
+	&__cta {
+		background-color: var(--bg-secondary);
+		color: var(--text-primary);
+		border-top: 2px solid var(--accent);
+		border-bottom: 2px solid var(--accent);
+		text-align: center;
+
+		&-container {
+			@include container;
+			padding-top: $spacing-16;
+			padding-bottom: $spacing-16;
+		}
+
+		&-title {
+			font-size: 1.875rem;
+			margin-bottom: $spacing-4;
+			color: var(--text-primary);
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			letter-spacing: -1px;
+
+			@include md {
+				font-size: 2.25rem;
+			}
+		}
+
+		&-text {
+			font-size: 1.25rem;
+			color: $color-text-light;
+			margin-bottom: $spacing-8;
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			letter-spacing: -1px;
+		}
+
+		&-button {
+			background-color: var(--accent);
+			color: $color-white;
+			padding: $spacing-4 $spacing-8;
+			font-size: 1.125rem;
+			font-weight: 700;
+			border: 2px solid var(--accent);
+			border-radius: 8px;
+			transition: all $transition-base ease;
+			cursor: pointer;
+			display: inline-block;
+			text-decoration: none;
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			letter-spacing: -1px;
+
+			&:hover {
+				background-color: transparent;
+				color: var(--accent);
+			}
+		}
+	}
+}

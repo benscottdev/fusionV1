@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="fusiontelemetry-go-karttelemetryloggerwebsite">Fusion Telemetry - Go-Kart Telemetry Logger Website</h1>
+
+<p>A modern, informational website for a go-kart telemetry logger system built with React, Vite, SCSS (compiled via CodeKit), and GSAP animations.</p>
+
+<h2 id="productfeatures">Product Features</h2>
+
+<h3 id="coretelemetryfeatures">Core Telemetry Features</h3>
+
+<ul>
+<li><strong>GPS Lap Timing</strong> - High-precision GPS-based lap time tracking</li>
+<li><strong>Racing Line Mapping</strong> - Visualize and analyze your exact racing line</li>
+<li><strong>Sector Time Logging</strong> - Detailed sector breakdowns for every lap</li>
+<li><strong>Speed Graphs &amp; Telemetry</strong> - Comprehensive velocity analysis</li>
+<li><strong>Lap Consistency Rating</strong> - Track your performance consistency</li>
+<li><strong>Heat Map Analysis</strong> - Visualize braking, coasting, and acceleration zones</li>
+<li><strong>Best/Worst Sector Analysis</strong> - Automatically identify strengths and weaknesses</li>
+<li><strong>Historical Progress Tracking</strong> - Long-term performance evolution</li>
+<li><strong>Manual Session Capture</strong> - Full control with manual start/stop</li>
+</ul>
+
+<h3 id="dataintegration">Data Integration</h3>
+
+<ul>
+<li><strong>CSV Upload Support</strong> - Import data from competitor hardware</li>
+<li><strong>MyChron Integration</strong> - Import and analyze MyChron data</li>
+<li><strong>Alfano Integration</strong> - Import and analyze Alfano data</li>
+<li><strong>Universal Compatibility</strong> - Works with multiple data sources</li>
+</ul>
+
+<h3 id="socialcompetitivefeatures">Social &amp; Competitive Features</h3>
+
+<ul>
+<li><strong>Track Leaderboards</strong> - Opt-in social leaderboards for each track</li>
+<li><strong>Leaderboard Comparison</strong> - Compare your data against any competitor</li>
+<li><strong>Target Opponent Mode</strong> - Use leaderboard opponents as benchmark targets</li>
+<li><strong>Cloud Synchronization</strong> - Access your data from anywhere</li>
+</ul>
+
+<h3 id="websitefeatures">Website Features</h3>
+
+<ul>
+<li><strong>5 Pages</strong>: Home, Features, Technical Specs, How It Works, Contact</li>
+<li><strong>3D Interactive Model</strong> - Explore the hardware from every angle</li>
+<li><strong>Responsive Design</strong>: Mobile-first approach</li>
+<li><strong>GSAP Animations</strong>: Smooth scroll-triggered animations</li>
+<li><strong>Wireframe Aesthetic</strong>: Clean, minimal professional design</li>
+<li><strong>Modern Stack</strong>: React 18, Vite, SCSS (compiled via CodeKit)</li>
+</ul>
+
+<h2 id="techstack">Tech Stack</h2>
+
+<ul>
+<li><strong>React 18</strong> - Component-based UI library</li>
+<li><strong>Vite</strong> - Fast build tool and dev server</li>
+<li><strong>SCSS/Sass</strong> - Compiled with CodeKit and Dart Sass</li>
+<li><strong>GSAP</strong> - Professional animation library with ScrollTrigger</li>
+<li><strong>react-router-dom</strong> - Client-side routing</li>
+</ul>
+
+<h2 id="gettingstarted">Getting Started</h2>
+
+<h3 id="prerequisites">Prerequisites</h3>
+
+<ul>
+<li>Node.js (v16 or higher)</li>
+<li>npm or yarn</li>
+<li><strong>CodeKit</strong> (for compiling SCSS to CSS with Dart Sass)</li>
+</ul>
+
+<h3 id="installation">Installation</h3>
+
+<ol>
+<li>Install dependencies:</li>
+</ol>
+
+<pre><code class="bash">npm install
+</code></pre>
+
+<ol>
+<li><strong>Set up CodeKit for SCSS compilation:</strong></li>
+</ol>
+
+<ul>
+<li> Open CodeKit and add this project</li>
+<li> Configure the SCSS compiler:
+
+<ul>
+<li> Source file: <code>src/styles/main.scss</code></li>
+<li> Output file: <code>src/main.css</code></li>
+<li> Compiler: <strong>Dart Sass</strong></li>
+<li> Source Maps: Enabled (for development)</li>
+<li> Minify: Disabled for development, Enabled for production</li>
+</ul></li>
+</ul>
+
+<ol>
+<li>Start the development server:</li>
+</ol>
+
+<pre><code class="bash">npm run dev
+</code></pre>
+
+<ol>
+<li>Open your browser and navigate to the URL shown in the terminal (typically <code>http://localhost:5173</code>)</li>
+</ol>
+
+<h3 id="scssdevelopmentworkflow">SCSS Development Workflow</h3>
+
+<p>The SCSS files are organized using a modular architecture:</p>
+
+<pre><code>src/styles/
+├── main.scss              # Main entry point (imports all partials)
+├── _variables.scss        # Color palette, spacing, breakpoints
+├── _mixins.scss          # Reusable mixins (responsive, buttons, etc.)
+├── _base.scss            # Reset, typography, base styles
+├── components/
+│   ├── _navbar.scss      # Navigation styles
+│   ├── _footer.scss      # Footer styles
+│   └── _cards.scss       # Card component styles
+└── pages/
+    ├── _home.scss        # Home page styles
+    ├── _features.scss    # Features page styles
+    ├── _specs.scss       # Specs page styles
+    ├── _how-it-works.scss # How It Works page styles
+    └── _contact.scss     # Contact page styles
+</code></pre>
+
+<p><strong>CodeKit watches these files and automatically compiles them to <code>src/main.css</code></strong></p>
+
+<h3 id="buildforproduction">Build for Production</h3>
+
+<ol>
+<li>In CodeKit, enable minification for the SCSS output</li>
+<li>Build the React app:</li>
+</ol>
+
+<pre><code class="bash">npm run build
+</code></pre>
+
+<p>The built files will be in the <code>dist</code> directory.</p>
+
+<h3 id="previewproductionbuild">Preview Production Build</h3>
+
+<pre><code class="bash">npm run preview
+</code></pre>
+
+<h2 id="projectstructure">Project Structure</h2>
+
+<pre><code>Fusion/
+├── src/
+│   ├── styles/                # SCSS source files (compiled by CodeKit)
+│   │   ├── main.scss
+│   │   ├── _variables.scss
+│   │   ├── _mixins.scss
+│   │   ├── _base.scss
+│   │   ├── components/
+│   │   │   ├── _navbar.scss
+│   │   │   ├── _footer.scss
+│   │   │   └── _cards.scss
+│   │   └── pages/
+│   │       ├── _home.scss
+│   │       ├── _features.scss
+│   │       ├── _specs.scss
+│   │       ├── _how-it-works.scss
+│   │       └── _contact.scss
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Footer.jsx
+│   │   ├── FeatureCard.jsx
+│   │   └── SpecCard.jsx
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── Features.jsx
+│   │   ├── Specs.jsx
+│   │   ├── HowItWorks.jsx
+│   │   └── Contact.jsx
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── main.css              # Compiled CSS (generated by CodeKit)
+├── index.html
+├── package.json
+└── vite.config.js
+</code></pre>
+
+<h2 id="scssarchitecture">SCSS Architecture</h2>
+
+<h3 id="variables_variables.scss">Variables (<code>_variables.scss</code>)</h3>
+
+<p>Centralized design tokens including:</p>
+
+<ul>
+<li>Wireframe color palette (#f5f5f5, #e0e0e0, #999999)</li>
+<li>Responsive breakpoints (sm, md, lg, xl)</li>
+<li>Spacing scale</li>
+<li>Border styles</li>
+<li>Transition durations</li>
+</ul>
+
+<h3 id="mixins_mixins.scss">Mixins (<code>_mixins.scss</code>)</h3>
+
+<p>Reusable patterns including:</p>
+
+<ul>
+<li>Responsive breakpoint mixins (<code>@include md { }</code>)</li>
+<li>Container layout mixin</li>
+<li>Border style mixins</li>
+<li>Button style mixins</li>
+<li>Card component mixins</li>
+</ul>
+
+<h3 id="componentstructure">Component Structure</h3>
+
+<p>All React components use BEM-style class naming:</p>
+
+<pre><code class="scss">.component {
+  // Base styles
+  
+  &amp;__element {
+    // Element styles
+  }
+  
+  &amp;__element--modifier {
+    // Modified element styles
+  }
+}
+</code></pre>
+
+<h2 id="animations">Animations</h2>
+
+<h3 id="gsapanimationsincluded:">GSAP Animations Included:</h3>
+
+<ul>
+<li><strong>Navbar</strong>: Reveal animation on load, shadow appears on scroll</li>
+<li><strong>Home Page</strong>: Feature cards fade in on scroll</li>
+<li><strong>Features Page</strong>: Stagger animation for feature sections</li>
+<li><strong>How It Works Page</strong>: Sequential reveal for step cards</li>
+<li><strong>Page Transitions</strong>: Smooth fade in/out when navigating</li>
+</ul>
+
+<h2 id="designsystem">Design System</h2>
+
+<h3 id="colors">Colors</h3>
+
+<ul>
+<li><strong>Light Gray</strong>: <code>#f5f5f5</code> - Background sections</li>
+<li><strong>Medium Gray</strong>: <code>#e0e0e0</code> - Placeholder elements</li>
+<li><strong>Dark Gray</strong>: <code>#999999</code> - Icons and accents</li>
+<li><strong>Black</strong>: <code>#000000</code> - Borders and primary text</li>
+<li><strong>White</strong>: <code>#ffffff</code> - Card backgrounds</li>
+</ul>
+
+<h3 id="responsivebreakpoints">Responsive Breakpoints</h3>
+
+<ul>
+<li><strong>Small (sm)</strong>: 640px</li>
+<li><strong>Medium (md)</strong>: 768px</li>
+<li><strong>Large (lg)</strong>: 1024px</li>
+<li><strong>Extra Large (xl)</strong>: 1280px</li>
+</ul>
+
+<h3 id="typography">Typography</h3>
+
+<ul>
+<li>Bold headlines with clear hierarchy</li>
+<li>Lorem ipsum placeholder text throughout</li>
+<li>Professional, technical aesthetic suitable for motorsports</li>
+</ul>
+
+<h2 id="pagesoverview">Pages Overview</h2>
+
+<h3 id="home">Home (<code>/</code>)</h3>
+
+<ul>
+<li>Hero section showcasing GPS lap timing, social leaderboards, and data import</li>
+<li>Three key feature cards highlighting core capabilities</li>
+<li>Call-to-action section for user engagement</li>
+</ul>
+
+<h3 id="featuresfeatures">Features (<code>/features</code>)</h3>
+
+<ul>
+<li><strong>10 Detailed Feature Sections</strong>:</li>
+<li> GPS Lap Timing &amp; Racing Line Mapping</li>
+<li> Lap &amp; Sector Time Logging</li>
+<li> Speed Graphs &amp; Telemetry</li>
+<li> Heat Map Analysis (brake/coast/accel)</li>
+<li> Best &amp; Worst Sector Analysis</li>
+<li> Social Track Leaderboards</li>
+<li> Leaderboard Comparison Mode</li>
+<li> Universal Data Import (CSV/MyChron/Alfano)</li>
+<li> Historical Lap Progress Tracking</li>
+<li> Manual Session Capture</li>
+<li>Alternating left/right layout with stagger animations</li>
+</ul>
+
+<h3 id="technicalspecsspecs">Technical Specs (<code>/specs</code>)</h3>
+
+<ul>
+<li>Grid of 6 key specifications (GPS accuracy, data logging, connectivity)</li>
+<li>Detailed comparison table with 8 technical specifications</li>
+<li><strong>3D Interactive Model Section</strong> - Explore the hardware</li>
+<li>Key features and data integration information</li>
+</ul>
+
+<h3 id="howitworkshow-it-works">How It Works (<code>/how-it-works</code>)</h3>
+
+<ul>
+<li>5-step process from installation to leaderboard competition:</li>
+</ul>
+
+<ol>
+<li> Install &amp; Connect</li>
+<li> Hit the Track</li>
+<li> Review Your Data</li>
+<li> Compare &amp; Compete</li>
+<li> Import &amp; Integrate</li>
+</ol>
+
+<ul>
+<li>Flow arrows between steps with sequential animations</li>
+<li>Video placeholder section</li>
+</ul>
+
+<h3 id="contactcontact">Contact (<code>/contact</code>)</h3>
+
+<ul>
+<li>Contact form (placeholder, non-functional)</li>
+<li>Contact information sidebar with office details</li>
+<li>Map placeholder</li>
+</ul>
+
+<h2 id="codekitconfigurationtips">CodeKit Configuration Tips</h2>
+
+<h3 id="recommendedsettings:">Recommended Settings:</h3>
+
+<ol>
+<li><strong>SCSS Compilation:</strong></li>
+</ol>
+
+<ul>
+<li> Compiler: Dart Sass</li>
+<li> Output Style: Expanded (development) / Compressed (production)</li>
+<li> Source Maps: Yes (development)</li>
+<li> Autoprefixer: Enabled</li>
+<li> Browser Support: Last 2 versions</li>
+</ul>
+
+<ol>
+<li><strong>File Watching:</strong></li>
+</ol>
+
+<ul>
+<li> Watch all <code>.scss</code> files in <code>src/styles/</code></li>
+<li> Auto-compile on save</li>
+<li> Enable error notifications</li>
+</ul>
+
+<ol>
+<li><strong>Output:</strong></li>
+</ol>
+
+<ul>
+<li> Compile <code>src/styles/main.scss</code> → <code>src/main.css</code></li>
+<li> Create source maps for debugging</li>
+</ul>
+
+<h2 id="browsersupport">Browser Support</h2>
+
+<ul>
+<li>Modern browsers (Chrome, Firefox, Safari, Edge)</li>
+<li>Mobile responsive</li>
+<li>CSS Grid and Flexbox support required</li>
+</ul>
+
+<h2 id="developmentnotes">Development Notes</h2>
+
+<ul>
+<li>SCSS files use partials (prefixed with <code>_</code>) that are imported into <code>main.scss</code></li>
+<li>The compiled <code>main.css</code> should not be edited directly</li>
+<li>All style changes should be made in the SCSS source files</li>
+<li>CodeKit will automatically recompile on save</li>
+<li>BEM naming convention used throughout for clarity and maintainability</li>
+</ul>
+
+<h2 id="license">License</h2>
+
+<p>Private project - All rights reserved</p>
+
+<h2 id="notes">Notes</h2>
+
+<ul>
+<li><strong>Real Product Features</strong>: All content reflects actual telemetry logger capabilities</li>
+<li>Contact form does not submit data (placeholder only)</li>
+<li>3D model section is a placeholder for future interactive model integration</li>
+<li>Visual placeholders (images/icons) can be replaced with actual assets</li>
+<li>SCSS compilation handled externally by CodeKit with Dart Sass</li>
+</ul>
+
+<h2 id="featureimplementationstatus">Feature Implementation Status</h2>
+
+<p>✅ <strong>Implemented in Website Content:</strong></p>
+
+<ul>
+<li>GPS lap timing &amp; racing line mapping</li>
+<li>Lap and sector time logging</li>
+<li>Speed graphs and telemetry visualization</li>
+<li>Heat map analysis (braking/coasting/accelerating)</li>
+<li>Best and worst sector identification</li>
+<li>Historical progress tracking</li>
+<li>Manual session start/stop</li>
+<li>CSV data upload support</li>
+<li>MyChron data import support</li>
+<li>Alfano data import support</li>
+<li>Social track leaderboards (opt-in)</li>
+<li>Leaderboard opponent comparison</li>
+<li>3D model showcase section</li>
+</ul>
+
+<p>🔄 <strong>Ready for Integration:</strong></p>
+
+<ul>
+<li>Actual 3D interactive model (placeholder currently in place)</li>
+<li>Live leaderboard API integration</li>
+<li>Data upload functionality</li>
+<li>User authentication system</li>
+</ul>
+
+</body>
+</html>
+

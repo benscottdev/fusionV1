@@ -1,0 +1,117 @@
+// Responsive breakpoints
+@mixin sm {
+	@media (min-width: $breakpoint-sm) {
+		@content;
+	}
+}
+
+@mixin md {
+	@media (min-width: $breakpoint-md) {
+		@content;
+	}
+}
+
+@mixin lg {
+	@media (min-width: $breakpoint-lg) {
+		@content;
+	}
+}
+
+@mixin xl {
+	@media (min-width: $breakpoint-xl) {
+		@content;
+	}
+}
+
+// Container
+@mixin container {
+	max-width: $container-max-width;
+	margin: 0 auto;
+	padding-left: $spacing-4;
+	padding-right: $spacing-4;
+
+	@include sm {
+		padding-left: $spacing-6;
+		padding-right: $spacing-6;
+	}
+
+	@include lg {
+		padding-left: $spacing-8;
+		padding-right: $spacing-8;
+	}
+}
+
+// Border style
+@mixin border {
+	border: $border-width $border-style var(--border);
+}
+
+@mixin border-bottom {
+	border-bottom: $border-width $border-style $border-color;
+}
+
+@mixin border-top {
+	border-top: $border-width $border-style $border-color;
+}
+
+@mixin border-y {
+	border-top: $border-width $border-style $border-color;
+	border-bottom: $border-width $border-style $border-color;
+}
+
+// Button styles
+@mixin button-primary {
+	background-color: var(--accent);
+	color: $color-white;
+	padding: $spacing-4 $spacing-8;
+	font-size: 1.125rem;
+	font-weight: 700;
+	border: 2px solid var(--accent);
+	border-radius: 8px;
+	transition: all $transition-base ease;
+	cursor: pointer;
+	display: inline-block;
+	text-decoration: none;
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	letter-spacing: -1px;
+
+	&:hover {
+		background-color: transparent;
+		color: var(--accent);
+	}
+}
+
+@mixin button-secondary {
+	background-color: var(--accent);
+	color: $color-white;
+	padding: $spacing-4 $spacing-8;
+	font-size: 1.125rem;
+	font-weight: 700;
+	border: 2px solid var(--accent);
+	border-radius: 8px;
+	transition: all $transition-base ease;
+	cursor: pointer;
+	display: inline-block;
+	text-decoration: none;
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	letter-spacing: -1px;
+
+	&:hover {
+		background-color: transparent;
+		color: var(--accent);
+	}
+}
+
+// Card styles
+@mixin card {
+	background-color: var(--bg-secondary);
+	border: 2px solid var(--border);
+	border-radius: 8px;
+	padding: $spacing-6;
+}
+
+// Placeholder box
+@mixin placeholder-box {
+	background-color: $color-wireframe-medium;
+	@include border;
+}

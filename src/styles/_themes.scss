@@ -1,0 +1,67 @@
+// Theme System
+// Multiple color themes can be easily switched
+
+// Dark Theme (Default)
+:root[data-theme="dark"] {
+	--bg-primary: #1c1f26;
+	--bg-secondary: #0a2a43;
+	--accent: #1e88e5;
+	--text-primary: #d1d5db;
+	--text-secondary: #9ca3af;
+	--border: rgba(30, 136, 229, 0.3);
+	--border-hover: rgba(30, 136, 229, 0.6);
+}
+
+// Light Theme
+:root[data-theme="light"] {
+	--bg-primary: #ffffff;
+	--bg-secondary: #f5f5f5;
+	--accent: #1e88e5;
+	--text-primary: #111827;
+	--text-secondary: #4b5563;
+	--border: rgba(30, 136, 229, 0.2);
+	--border-hover: rgba(30, 136, 229, 0.5);
+}
+
+// Blue Theme
+:root[data-theme="blue"] {
+	--bg-primary: #0f172a;
+	--bg-secondary: #1e293b;
+	--accent: #3b82f6;
+	--text-primary: #e2e8f0;
+	--text-secondary: #94a3b8;
+	--border: rgba(59, 130, 246, 0.3);
+	--border-hover: rgba(59, 130, 246, 0.6);
+}
+
+// Green Theme
+:root[data-theme="green"] {
+	--bg-primary: #0a1f0a;
+	--bg-secondary: #1a3a1a;
+	--accent: #10b981;
+	--text-primary: #d1fae5;
+	--text-secondary: #6ee7b7;
+	--border: rgba(16, 185, 129, 0.3);
+	--border-hover: rgba(16, 185, 129, 0.6);
+}
+
+:root[data-theme="black-accent"] {
+	--bg-primary: #000000;
+	--bg-secondary: #171717;
+	--accent: #ff7818;
+	--text-primary: #fff;
+	--text-secondary: #c3c3c3;
+	--border: rgba(0, 0, 0, 1);
+	--border-hover: #ff7818;
+}
+
+// Orange Theme
+:root[data-theme="orange"] {
+	--bg-primary: #1f1a0a;
+	--bg-secondary: #3a2e1a;
+	--accent: #f97316;
+	--text-primary: #fed7aa;
+	--text-secondary: #fdba74;
+	--border: rgba(249, 115, 22, 0.3);
+	--border-hover: rgba(249, 115, 22, 0.6);
+}

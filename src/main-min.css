@@ -1,0 +1,17 @@
+/* 
+ * This file will be replaced by the compiled CSS from main.scss
+ * Compile main.scss using CodeKit with Dart Sass to generate main.css
+ * 
+ * Source: src/styles/main.scss
+ */
+
+/* Temporary placeholder - will be replaced by CodeKit compilation */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+

@@ -1,0 +1,39 @@
+// Main SCSS file - Import order matters!
+
+// 1. Themes first (sets CSS variables)
+@import "themes";
+
+// 2. Variables and mixins
+@import "variables";
+@import "mixins";
+
+// 2. Base styles
+@import "base";
+
+// 3. Component styles
+@import "components/navbar";
+@import "components/footer";
+@import "components/cards";
+@import "components/theme-switcher";
+
+// 4. Page styles
+@import "pages/home";
+@import "pages/features";
+@import "pages/specs";
+@import "pages/how-it-works";
+@import "pages/contact";
+
+// Additional utility styles
+.app {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+.main-content {
+	flex-grow: 1;
+}
+
+.pt-16 {
+	padding-top: 4rem;
+}

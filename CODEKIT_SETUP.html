@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="codekitsetupguideforfusiontelemetry">CodeKit Setup Guide for Fusion Telemetry</h1>
+
+<p>This guide will help you configure CodeKit to compile the SCSS files for this project using Dart Sass.</p>
+
+<h2 id="quicksetup">Quick Setup</h2>
+
+<ol>
+<li><strong>Open the project in CodeKit</strong></li>
+</ol>
+
+<ul>
+<li> Launch CodeKit</li>
+<li> Drag the <code>Fusion</code> folder into CodeKit, or use File → Add Project</li>
+</ul>
+
+<ol>
+<li><strong>Locate the main SCSS file</strong></li>
+</ol>
+
+<ul>
+<li> In CodeKit&#8217;s file list, find: <code>src/styles/main.scss</code></li>
+</ul>
+
+<ol>
+<li><strong>Configure SCSS compilation</strong></li>
+</ol>
+
+<ul>
+<li> Click on <code>main.scss</code> in the file list</li>
+<li> In the right panel, configure:</li>
+</ul>
+
+<h3 id="compilersettings">Compiler Settings</h3>
+
+<pre><code>Compiler: Dart Sass
+Output Style: Expanded (for development)
+Source Maps: Yes
+</code></pre>
+
+<h3 id="outputsettings">Output Settings</h3>
+
+<pre><code>Output Path: src/main.css
+Process with Autoprefixer: Yes
+Minify Automatically: No (for development)
+</code></pre>
+
+<h3 id="autoprefixersettings">Autoprefixer Settings</h3>
+
+<pre><code>Browser Support: 
+  > 0.5%
+  last 2 versions
+  Firefox ESR
+  not dead
+</code></pre>
+
+<h2 id="filestructure">File Structure</h2>
+
+<p>CodeKit will watch these SCSS files:</p>
+
+<pre><code>src/styles/
+├── main.scss              ← Main file to compile
+├── _variables.scss        ← Imported by main.scss
+├── _mixins.scss          ← Imported by main.scss
+├── _base.scss            ← Imported by main.scss
+├── components/
+│   ├── _navbar.scss      ← Imported by main.scss
+│   ├── _footer.scss      ← Imported by main.scss
+│   └── _cards.scss       ← Imported by main.scss
+└── pages/
+    ├── _home.scss        ← Imported by main.scss
+    ├── _features.scss    ← Imported by main.scss
+    ├── _specs.scss       ← Imported by main.scss
+    ├── _how-it-works.scss ← Imported by main.scss
+    └── _contact.scss     ← Imported by main.scss
+</code></pre>
+
+<p><strong>Output:</strong> <code>src/main.css</code> (this is what the React app imports)</p>
+
+<h2 id="importantnotes">Important Notes</h2>
+
+<h3 id="partialfilesprefixedwith_">Partial Files (prefixed with <code>_</code>)</h3>
+
+<ul>
+<li>Files starting with <code>_</code> are SCSS partials</li>
+<li>They are imported into <code>main.scss</code> and should NOT be compiled individually</li>
+<li>CodeKit will automatically ignore these for direct compilation</li>
+</ul>
+
+<h3 id="mainentrypoint">Main Entry Point</h3>
+
+<ul>
+<li><strong>Only compile:</strong> <code>src/styles/main.scss</code></li>
+<li><strong>Output to:</strong> <code>src/main.css</code></li>
+<li>All other SCSS files are imported through <code>main.scss</code></li>
+</ul>
+
+<h3 id="auto-reload">Auto-Reload</h3>
+
+<ul>
+<li>CodeKit can auto-refresh your browser on CSS changes</li>
+<li>Enable &#8220;Auto Refresh&#8221; in CodeKit for instant preview</li>
+<li>Works great with Vite&#8217;s dev server running concurrently</li>
+</ul>
+
+<h2 id="developmentworkflow">Development Workflow</h2>
+
+<ol>
+<li><strong>Start Vite dev server</strong> (in Terminal):</li>
+</ol>
+
+<pre><code class="```bash">   cd /Users/benscott/Desktop/Fusion
+   npm run dev
+
+</code></pre>
+
+<ol>
+<li><strong>CodeKit watches for changes</strong>:</li>
+</ol>
+
+<ul>
+<li> Edit any <code>.scss</code> file in <code>src/styles/</code></li>
+<li> CodeKit automatically compiles to <code>src/main.css</code></li>
+<li> Vite detects the CSS change and hot-reloads the browser</li>
+</ul>
+
+<ol>
+<li><strong>Make style changes</strong>:</li>
+</ol>
+
+<ul>
+<li> Edit SCSS files in <code>src/styles/</code></li>
+<li> Save the file</li>
+<li> See changes instantly in browser</li>
+</ul>
+
+<h2 id="productionbuild">Production Build</h2>
+
+<p>When ready for production:</p>
+
+<ol>
+<li><strong>In CodeKit</strong>:</li>
+</ol>
+
+<ul>
+<li> Select <code>main.scss</code></li>
+<li> Change Output Style to: <strong>Compressed</strong></li>
+<li> Disable Source Maps</li>
+<li> Enable Minify</li>
+</ul>
+
+<ol>
+<li><strong>Build React app</strong>:</li>
+</ol>
+
+<pre><code class="```bash">   npm run build
+
+</code></pre>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+
+<h3 id="cssnotupdating">CSS not updating?</h3>
+
+<ul>
+<li>Check that CodeKit is actively watching the project</li>
+<li>Verify output path is set to <code>src/main.css</code></li>
+<li>Check for SCSS syntax errors in CodeKit&#8217;s error log</li>
+</ul>
+
+<h3 id="stylesnotapplying">Styles not applying?</h3>
+
+<ul>
+<li>Ensure <code>src/main.jsx</code> imports <code>./main.css</code></li>
+<li>Check browser console for CSS loading errors</li>
+<li>Clear browser cache and hard reload</li>
+</ul>
+
+<h3 id="compilationerrors">Compilation errors?</h3>
+
+<ul>
+<li>CodeKit will show errors in the bottom panel</li>
+<li>Common issues:</li>
+<li> Missing semicolons</li>
+<li> Undefined variables</li>
+<li> Incorrect nesting</li>
+<li> Missing closing braces</li>
+</ul>
+
+<h2 id="advancedconfiguration">Advanced Configuration</h2>
+
+<h3 id="browsersyncintegration">Browser Sync Integration</h3>
+
+<p>You can use CodeKit&#8217;s built-in browser refresh:</p>
+
+<ol>
+<li>Enable &#8220;Can use an External Server&#8221; in CodeKit</li>
+<li>Set External Server URL to your Vite dev server (e.g., <code>http://localhost:5173</code>)</li>
+<li>CodeKit will proxy and auto-refresh</li>
+</ol>
+
+<h3 id="multipleenvironments">Multiple Environments</h3>
+
+<p>Create different CodeKit projects or settings for:</p>
+
+<ul>
+<li><strong>Development</strong>: Expanded, with source maps</li>
+<li><strong>Production</strong>: Compressed, minified, no source maps</li>
+</ul>
+
+<h2 id="recommendedcodekitsettings">Recommended CodeKit Settings</h2>
+
+<pre><code>Language Settings → Sass:
+✓ Use Dart Sass
+✓ Create Source Maps: Yes (dev) / No (prod)
+✓ Output Style: Expanded (dev) / Compressed (prod)
+✓ Process with Autoprefixer
+
+Project Settings:
+✓ Notifications for Successful Builds
+✓ Notifications for Build Errors
+✗ Minimize Output Files (dev) / ✓ (prod)
+</code></pre>
+
+<h2 id="summary">Summary</h2>
+
+<ul>
+<li><strong>Source</strong>: <code>src/styles/main.scss</code></li>
+<li><strong>Output</strong>: <code>src/main.css</code></li>
+<li><strong>Compiler</strong>: Dart Sass</li>
+<li><strong>Watch</strong>: All <code>.scss</code> files in <code>src/styles/</code></li>
+<li><strong>Auto-compile</strong>: On save</li>
+</ul>
+
+<p>Your React app imports the compiled CSS in <code>src/main.jsx</code>:</p>
+
+<pre><code class="javascript">import './main.css'
+</code></pre>
+
+<p>CodeKit handles the SCSS → CSS compilation automatically! 🚀</p>
+
+</body>
+</html>
+
